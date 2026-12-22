@@ -447,6 +447,9 @@
     loadPhoneDoc();
     try {
       var _shot = (new URLSearchParams(location.search)).get("shot");
+      if (_shot === "inbox") {
+        setTimeout(function () { if (window.Actions && window.Actions.openMsgList) { window.Actions.openMsgList("inbox"); render(); } }, 1800);
+      }
       if (_shot === "sms") {
         setTimeout(function () {
           if (window.Actions && window.Actions.composeNew) {
@@ -495,7 +498,10 @@
       if (sk[id] || seen[id]) return;
       seen[id] = 1; sk[id] = 1;
       try { localStorage.setItem("p7689_seen", JSON.stringify(sk)); } catch (e) {}
-      store.inbox.unshift({ from: m.from || "未知", text: m.text || "", time: m.time || Date.now() });
+      var _f = m.from || "未知", _tx = m.text || "", _tm = m.time || Date.now();
+      var _dup = (store.inbox || []).some(function (x) { return x.text === _tx && String(x.from) === String(_f) && x.time === _tm; });
+      if (_dup) return;
+      store.inbox.unshift({ from: _f, text: _tx, time: _tm });
       store.unread = (store.unread || 0) + 1;
       saveStore(); showToast("新信息 " + (m.from || ""), 1400); render();
       if (window.Actions && window.Actions.msgAlert) window.Actions.msgAlert();
