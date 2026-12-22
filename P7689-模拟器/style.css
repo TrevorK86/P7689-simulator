@@ -151,7 +151,9 @@ body.shot #lcd { width: 182.5px; height: 140.5px; background: transparent; }
 #initBox { position: fixed; left: 14px; bottom: 14px; z-index: 500; }
 #chargeBtn, #initBtn { background: #232a32; color: #dfe6ec; border: 1px solid #46505c; border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
 #chargeBtn:hover, #initBtn:hover { background: #2f3843; }
-#chargeCable { display: none; position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 14px; height: 36px; z-index: 490; }
+
+/* 充电线（画在机身底部扁口处，随舞台缩放） */
+#chargeCable { display: none; position: absolute; left: 175px; top: 986px; width: 16px; height: 120px; transform: translateX(-50%); z-index: 5; pointer-events: none; }
 body.charging #chargeCable { display: block; }
-#chargeCable::before { content: ""; position: absolute; left: 3px; top: 0; width: 8px; height: 16px; background: #3a4149; border: 1px solid #6a747e; border-radius: 2px 2px 0 0; }
-#chargeCable::after { content: ""; position: absolute; left: 5px; top: 15px; width: 4px; height: 2000px; background: #56606a; }
+#chargeCable::before { content: ""; position: absolute; left: 50%; top: 0; width: 10px; height: 16px; transform: translateX(-50%); background: #3a4149; border: 1px solid #7a848e; border-radius: 2px; }
+#chargeCable::after { content: ""; position: absolute; left: 50%; top: 15px; width: 5px; height: 105px; transform: translateX(-50%); background: #56606a; border-radius: 0 0 3px 3px; }
