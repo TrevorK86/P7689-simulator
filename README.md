@@ -16,7 +16,7 @@ So here is this project: rebuilding its look and temper in a web page — a 96×
 - **钳工牛师傅**（Master Niu, the Fitter）
 
 ## 产品开发 / Product Development
-- **大肥鱼**（Big Fat Fish）· v1.0
+- **DeepSeek-V4.1-Flash 1214**
 
 ## 截图 / Screenshots
 
@@ -36,7 +36,7 @@ So here is this project: rebuilding its look and temper in a web page — a 96×
 - **多机联调**：同一台电脑可开多台不同机号的模拟器（URL 带 ?no=N 即指定机号），本地 Node 服务做短信中转（/api/sms）与每机号档案（/api/phone），支持发信、收信、回复、删除、未读提示。
 - **模拟真实脾气**：电量 12 小时自然耗尽，没电开不了机并闪「电量不足」；插电 2 小时充满；插上充电线会在机底画一根扁口线；本机初始化需输入 000 二次确认。
 - **声音也是仿的**：Web Audio 合成双音按键音（DTMF 正弦波）、回铃音、忙音、接通/挂断音、新短信提示音。
-- **电话簿与设置**：添加联系人（牛1、牛2…）、网络选择（中国联嗵 / 中国移㗢）、铃声、时间随系统走。
+- **电话簿与设置**：添加联系人（姓名 + 号码，存 SIM 卡或手机记忆）、网络选择（中国联嗵 / 中国移㗢）、铃声、时间随系统走。
 - **可调配色**：标准深灰 / 银灰沙滩金两套外壳，3D 与 2D 同步换色，界面左上角下拉框即选。
 - **键盘映射**：方向键 = 拨杆上下左右，回车 = OK，Esc/Backspace/Delete = 返回或删除，↑ 键 = 返回上一级，小键盘数字区整行上下对位（789→123）。
 
