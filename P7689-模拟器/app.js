@@ -445,6 +445,18 @@
       } catch (e) {}
     }
     loadPhoneDoc();
+    try {
+      var _shot = (new URLSearchParams(location.search)).get("shot");
+      if (_shot === "sms") {
+        setTimeout(function () {
+          if (window.Actions && window.Actions.composeNew) {
+            window.Actions.composeNew("idle");
+            var I = window.Actions.getInput && window.Actions.getInput();
+            if (I) { I.text = "今晚加班，晚点回家"; I.imode = "拼音"; render(); }
+          }
+        }, 400);
+      }
+    } catch (e) {}
     var SKINS = { std: { img: "front-shot.png", front: [99, 103, 107] }, gold: { img: "front-shot2.png", front: [172, 164, 147] } };
     st.skin = sessionStorage.getItem("p7689_skin") || (String(n) === "2" ? "gold" : "std");
     function applyLook() {

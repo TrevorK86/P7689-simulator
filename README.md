@@ -18,6 +18,16 @@ So here is this project: rebuilding its look and temper in a web page — a 96×
 ## 产品开发 / Product Development
 - **大肥鱼**（Big Fat Fish）· v1.0
 
+## 截图 / Screenshots
+
+| 3D 正面 | 3D 背面 | 3D 斜视 |
+|---|---|---|
+| ![3D 正面](screenshots/3d-front.png) | ![3D 背面](screenshots/3d-back.png) | ![3D 斜视](screenshots/3d-hero.png) |
+
+| 2D 标准深灰 | 2D 银灰沙滩金 | 写短信界面 |
+|---|---|---|
+| ![2D 标准深灰](screenshots/2d-standard.png) | ![2D 银灰沙滩金](screenshots/2d-gold.png) | ![写短信](screenshots/sms-compose.png) |
+
 ## 技术特点 / Highlights
 - **真·像素屏**：96×64 蓝底黑字，逐点绘制；中/英文混排字库、图标、菜单标题栏、软键提示，全按真机卡位。
 - **能打汉字的九宫格**：T9 多击 + 汉语拼音候选，支持电脑键盘/小键盘直接敲字母自动转多击（h→4×2、i→4×3），C 红字 / OK 绿字。

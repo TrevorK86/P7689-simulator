@@ -5,6 +5,7 @@
 !/.nojekyll
 !/.gitignore
 !/P7689-3D/
+!/screenshots/
 !/P7689-模拟器/
 
 # 运行期/临时/大件排除
