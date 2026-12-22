@@ -3,6 +3,9 @@ const ROOT = __dirname, PORT = Number(process.argv[2] || 8792);
 const HOST = process.env.P7689_HOST || "0.0.0.0"; // 0.0.0.0：允许 Tailscale 对端机器访问 /api/sms；仅本机使用时可在防火墙拦截
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml", ".glb": "model/gltf-binary", ".json": "application/json", ".ico": "image/x-icon" };
 const SMSQ = [];
+const SMS_FILE = path.join(ROOT, "sms-queue.json");
+try { const arr = JSON.parse(fs2.readFileSync(SMS_FILE, "utf8")); if (Array.isArray(arr)) arr.forEach(x => SMSQ.push(x)); } catch (e) {}
+function saveSmsQ() { try { fs2.writeFileSync(SMS_FILE, JSON.stringify(SMSQ.slice(-400)), "utf8"); } catch (e) {} }
 const PEERS_FILE = path.join(ROOT, "peers.json");
 let peersCache = { at: 0, list: [] };
 function loadPeers() {
@@ -95,7 +98,7 @@ http.createServer((req, res) => {
           if (m && m.id) {
             msg = { id: String(m.id), from: String(m.from || ""), to: String(m.to || ""), text: String(m.text || ""), time: Number(m.time) || Date.now() };
             const dup = SMSQ.some(x => x.id === msg.id);
-            if (!dup) { SMSQ.push(msg); if (SMSQ.length > 400) SMSQ.shift(); }
+            if (!dup) { SMSQ.push(msg); if (SMSQ.length > 400) SMSQ.shift(); saveSmsQ(); }
           }
         } catch (e) {}
         // 跨网域中继：本地客户端提交的消息转发给 peers.json 里的其他机器（中继来的消息不再转发）

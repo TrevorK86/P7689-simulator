@@ -20,3 +20,4 @@ P7689-3D/*.blend@
 # 跨网配置（每台机器各自配置，不入库）
 P7689-模拟器/peers.json
 P7689-模拟器/phones/
+P7689-模拟器/sms-queue.json
