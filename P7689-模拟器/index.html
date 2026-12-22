@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motorola Timeport P7689</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="shot">
+<div id="myNoBox"><span>机号</span><input id="myNo" type="text" maxlength="8" inputmode="numeric" autocomplete="off" title="本机机号（内网手机号）"><select id="skinSel" title="外壳配色"><option value="std">标准深灰</option><option value="gold">银灰沙滩金</option></select></div>
+<button id="toggle3d" type="button">3D 预览</button>
+<div id="view3d"><div id="v3d-hint">左键拖动 = 旋转　·　滚轮 = 推拉　·　右键拖动 = 平移</div></div>
+<div class="viewport" id="viewport">
+  <div class="stage" id="stage">
+    <div class="phone3d" id="phone3d">
+      <div class="depth" id="depth"></div>
+
+      <div class="back" id="back">
+        <svg viewBox="0 0 350 1060" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <clipPath id="backClip"><path transform="translate(350,0) scale(-1,1)" d="M 268 121 L 276 121 L 293 126 L 298 296 L 301 301 L 305 317 L 307 342 L 306 363 L 312 372 L 311 396 L 313 407 L 308 416 L 309 671 L 301 892 L 299 914 L 296 926 L 290 939 L 279 955 L 263 970 L 238 983 L 216 987 L 153 988 L 118 985 L 105 981 L 84 968 L 65 947 L 56 929 L 51 908 L 44 746 L 42 560 L 38 557 L 39 531 L 37 522 L 38 516 L 43 513 L 41 509 L 42 481 L 44 478 L 40 476 L 37 464 L 41 407 L 39 374 L 43 358 L 49 352 L 49 325 L 53 305 L 64 281 L 71 271 L 88 254 L 101 245 L 115 238 L 145 229 L 168 226 L 197 227 L 221 232 L 247 241 L 249 212 L 250 128 L 256 124 L 267 122 Z"/></clipPath>
+          </defs>
+          <g clip-path="url(#backClip)">
+            <rect x="0" y="0" width="350" height="1060" fill="#aab2b5"/>
+            <rect x="26" y="110" width="82" height="206" fill="#5d6669"/>
+            <rect x="114" y="234" width="122" height="30" rx="15" fill="#414a4e"/>
+            <text x="175" y="256" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="17" fill="#e8edee" letter-spacing="2">P7689</text>
+            <circle cx="175" cy="392" r="19" fill="#3c4548"/>
+            <circle cx="175" cy="392" r="12" fill="#333b3e"/>
+            <rect x="266" y="236" width="13" height="16" rx="2" fill="#8a9498"/>
+            <path d="M 52 424 Q 175 410 298 424" fill="none" stroke="#8b9598" stroke-width="2.5"/>
+            <path d="M 140 426 L 175 520 L 210 426" fill="none" stroke="#8b9598" stroke-width="2.5"/>
+            <path d="M 78 470 L 78 900 M 272 470 L 272 900" fill="none" stroke="#9ba5a8" stroke-width="1.5"/>
+            <circle cx="175" cy="700" r="26" fill="none" stroke="#8b9598" stroke-width="3"/>
+            <text x="175" y="712" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-style="italic" font-size="28" fill="#8b9598">M</text>
+            <circle cx="140" cy="930" r="4" fill="#7a8588"/>
+          </g>
+          <path transform="translate(350,0) scale(-1,1)" d="M 268 121 L 276 121 L 293 126 L 298 296 L 301 301 L 305 317 L 307 342 L 306 363 L 312 372 L 311 396 L 313 407 L 308 416 L 309 671 L 301 892 L 299 914 L 296 926 L 290 939 L 279 955 L 263 970 L 238 983 L 216 987 L 153 988 L 118 985 L 105 981 L 84 968 L 65 947 L 56 929 L 51 908 L 44 746 L 42 560 L 38 557 L 39 531 L 37 522 L 38 516 L 43 513 L 41 509 L 42 481 L 44 478 L 40 476 L 37 464 L 41 407 L 39 374 L 43 358 L 49 352 L 49 325 L 53 305 L 64 281 L 71 271 L 88 254 L 101 245 L 115 238 L 145 229 L 168 226 L 197 227 L 221 232 L 247 241 L 249 212 L 250 128 L 256 124 L 267 122 Z" fill="none" stroke="#8f999c" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="front" id="front">
+        <img class="front-shot" src="front-shot.png" alt="" draggable="false">
+        <svg class="body-svg" viewBox="0 0 350 1060" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <clipPath id="phoneClip"><path d="M 268 121 L 276 121 L 293 126 L 298 296 L 301 301 L 305 317 L 307 342 L 306 363 L 312 372 L 311 396 L 313 407 L 308 416 L 309 671 L 301 892 L 299 914 L 296 926 L 290 939 L 279 955 L 263 970 L 238 983 L 216 987 L 153 988 L 118 985 L 105 981 L 84 968 L 65 947 L 56 929 L 51 908 L 44 746 L 42 560 L 38 557 L 39 531 L 37 522 L 38 516 L 43 513 L 41 509 L 42 481 L 44 478 L 40 476 L 37 464 L 41 407 L 39 374 L 43 358 L 49 352 L 49 325 L 53 305 L 64 281 L 71 271 L 88 254 L 101 245 L 115 238 L 145 229 L 168 226 L 197 227 L 221 232 L 247 241 L 249 212 L 250 128 L 256 124 L 267 122 Z"/></clipPath>
+          </defs>
+          <g clip-path="url(#phoneClip)">
+            <rect x="0" y="0" width="350" height="1060" fill="#ccd3d6"/>
+            <rect x="242" y="110" width="82" height="206" fill="#6c7679"/>
+            <path class="bezel-shape" d="M 122 346 H 228 C 262 346 287 366 287 405 V 470 C 287 545 240 592 175 592 C 110 592 63 545 63 470 V 405 C 63 366 88 346 122 346 Z"/>
+            <rect class="earpiece" x="166" y="265" width="17" height="36" rx="8"/>
+          </g>
+          <path class="silhouette-line" d="M 268 121 L 276 121 L 293 126 L 298 296 L 301 301 L 305 317 L 307 342 L 306 363 L 312 372 L 311 396 L 313 407 L 308 416 L 309 671 L 301 892 L 299 914 L 296 926 L 290 939 L 279 955 L 263 970 L 238 983 L 216 987 L 153 988 L 118 985 L 105 981 L 84 968 L 65 947 L 56 929 L 51 908 L 44 746 L 42 560 L 38 557 L 39 531 L 37 522 L 38 516 L 43 513 L 41 509 L 42 481 L 44 478 L 40 476 L 37 464 L 41 407 L 39 374 L 43 358 L 49 352 L 49 325 L 53 305 L 64 281 L 71 271 L 88 254 L 101 245 L 115 238 L 145 229 L 168 226 L 197 227 L 221 232 L 247 241 L 249 212 L 250 128 L 256 124 L 267 122 Z"/>
+        </svg>
+
+        <button class="sidekey vol-up" data-key="VOL_UP" type="button" title="音量 +" aria-label="音量加"></button>
+        <button class="sidekey vol-dn" data-key="VOL_DN" type="button" title="音量 -" aria-label="音量减"></button>
+        <button class="sidekey note-key" data-key="SIDE" type="button" title="语音记事" aria-label="语音记事"></button>
+        <button class="sidekey side-right" data-key="SIDE" type="button" title="侧键" aria-label="侧键"></button>
+
+        <div class="brand">
+          <span class="m-oval">M</span>
+          <span class="brand-text">MOTOROLA</span>
+        </div>
+
+        <div class="lcd-frame">
+          <canvas id="lcd" width="96" height="64"></canvas>
+        </div>
+
+        <div class="timeport">TIMEPORT</div>
+
+        <button class="key k-c" data-key="C" type="button">C</button>
+        <button class="key k-m" data-key="M" type="button">M</button>
+        <button class="key k-ok" data-key="OK" type="button">OK</button>
+
+        <button class="key k-msg" data-key="MSG" type="button" aria-label="信息">
+          <svg viewBox="0 0 24 16" width="22" height="15"><rect x="1.5" y="1.5" width="21" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 3 L12 9.5 L22 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+
+        <div class="rocker" id="rocker" role="group" aria-label="方向键">
+          <button class="rk-btn rk-left" data-key="ROCK_L" type="button" aria-label="左">◀</button>
+          <div class="rk-barrel" id="rkBarrel" title="上下拨动">
+            <div class="rk-grip" id="rkGrip"></div>
+          </div>
+          <button class="rk-btn rk-right" data-key="ROCK_R" type="button" aria-label="右">▶</button>
+        </div>
+
+        <button class="key k-up" data-key="UP" type="button">↑</button>
+        <div class="digits" id="digits"></div>
+        <button class="key k-power" data-key="POWER" type="button" aria-label="电源">
+          <svg viewBox="0 0 20 20" width="17" height="17"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 1.5 V9" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <div class="shine" id="shine"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function fitStage() {
+  var s = Math.min((window.innerWidth - 16) / 350, (window.innerHeight - 16) / 1060);
+  document.documentElement.style.setProperty("--s", Math.max(0.25, s));
+}
+window.addEventListener("resize", fitStage);
+fitStage();
+
+// 机身厚度：多层描边轮廓沿 Z 轴叠出侧壁
+(function () {
+  var d = "M 247 241 L 298 296 L 301 301 L 305 317 L 307 342 L 306 363 L 312 372 L 311 396 L 313 407 L 308 416 L 309 671 L 301 892 L 299 914 L 296 926 L 290 939 L 279 955 L 263 970 L 238 983 L 216 987 L 153 988 L 118 985 L 105 981 L 84 968 L 65 947 L 56 929 L 51 908 L 44 746 L 42 560 L 38 557 L 39 531 L 37 522 L 38 516 L 43 513 L 41 509 L 42 481 L 44 478 L 40 476 L 37 464 L 41 407 L 39 374 L 43 358 L 49 352 L 49 325 L 53 305 L 64 281 L 71 271 L 88 254 L 101 245 L 115 238 L 145 229 L 168 226 L 197 227 L 221 232 Z";
+  var host = document.getElementById("depth");
+  var N = 30;
+  for (var k = 1; k <= N; k++) {
+    var el = document.createElement("div");
+    el.className = "dlayer";
+    var f = 1 - (k / N) * 0.60;
+    var c = "rgb(" + Math.round(203 * f) + "," + Math.round(210 * f) + "," + Math.round(213 * f) + ")";
+    el.style.transform = "translateZ(-" + k + "px)";
+    el.innerHTML = '<svg viewBox="0 0 350 1060" xmlns="http://www.w3.org/2000/svg"><path d="' + d + '" fill="' + c + '"/></svg>';
+    host.appendChild(el);
+  }
+})();
+
+// 拖动旋转（带惯性）+ 动态高光 + 双击复位
+(function () {
+  var phone = document.getElementById("phone3d");
+  var stage = document.getElementById("stage");
+  var viewport = document.getElementById("viewport");
+  var shine = document.getElementById("shine");
+  var rx = 0, ry = 0, vx = 0, vy = 0;
+  var drag = false, moved = false, lx = 0, ly = 0, raf = null;
+
+  function clampRx() { rx = Math.max(-75, Math.min(75, rx)); }
+  function apply() {
+    phone.style.setProperty("--rx", rx.toFixed(1) + "deg");
+    phone.style.setProperty("--ry", ry.toFixed(1) + "deg");
+    // 随角度移动的高光带，让平面有受光变化
+    var p = ((ry % 360) + 360) % 360;
+    var t = p / 360;
+    var a = (t * 100 - 30), b = a + 14, c = a + 26, e = a + 44;
+    shine.style.background = "linear-gradient(105deg, rgba(255,255,255,0) " + a + "%, rgba(255,255,255,0.30) " + b + "%, rgba(0,0,0,0.20) " + c + "%, rgba(0,0,0,0) " + e + "%)";
+  }
+  function animate() {
+    if (drag) return;
+    vx *= 0.94; vy *= 0.94;
+    if (Math.abs(vx) < 0.03 && Math.abs(vy) < 0.03) { vx = 0; vy = 0; raf = null; return; }
+    ry += vx; rx += vy; clampRx(); apply();
+    raf = requestAnimationFrame(animate);
+  }
+  viewport.addEventListener("pointerdown", function (e) {
+    // 2D 视图锁死正面：不再拖拽翻转
+    return;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (true) return;
+    if (!drag) return;
+    var dx = e.clientX - lx, dy = e.clientY - ly;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    moved = true; lx = e.clientX; ly = e.clientY;
+    ry += dx * 0.55; rx -= dy * 0.55; clampRx();
+    vx = dx * 0.55; vy = -dy * 0.55;
+    apply();
+  });
+  window.addEventListener("pointerup", function () {
+    if (!drag) return;
+    drag = false;
+    setTimeout(function () { moved = false; }, 30);
+    if (Math.abs(vx) > 0.4 || Math.abs(vy) > 0.4) raf = requestAnimationFrame(animate);
+  });
+  viewport.addEventListener("click", function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); } }, true);
+  viewport.addEventListener("dblclick", function () {
+    rx = 0; ry = 0; vx = 0; vy = 0; apply();
+  });
+  apply();
+})();
+</script>
+<script src="font-data.js"></script>
+<script src="cjk-data.js"></script>
+<script src="pinyin-data.js"></script>
+<script src="lcd.js"></script>
+<script src="menu-data.js"></script>
+<script src="app.js"></script>
+<script src="menu.js"></script>
+<script src="games.js"></script>
+<script src="actions.js"></script>
+<script src="libs3d/three.min.js"></script>
+<script src="libs3d/OrbitControls.js"></script>
+<script src="libs3d/GLTFLoader.js"></script>
+<script src="model-data.js"></script>
+<script src="view3d.js"></script>
+<div id="chargeBox"><button id="chargeBtn" type="button">充电</button></div>
+<div id="initBox"><button id="initBtn" type="button">本机初始化</button></div>
+<div id="chargeCable" aria-hidden="true"></div>
+</body>
+</html>

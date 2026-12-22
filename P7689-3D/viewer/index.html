@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P7689 3D 预览</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #15181c; color: #e8ecef; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; overflow: hidden; }
+  #app { display: flex; height: 100%; }
+  #stage { flex: 1; position: relative; min-width: 0; }
+  #canvas-host { position: absolute; inset: 0; }
+  #bar { position: absolute; left: 12px; top: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 5; }
+  #bar button { background: #262b33; color: #dfe6ec; border: 1px solid #3a424d; border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+  #bar button:hover { background: #333a44; }
+  #bar button.on { background: #2d6cb5; border-color: #4a90e2; }
+  #hint { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: #9aa6b2; z-index: 5; }
+  #info { position: absolute; right: 12px; top: 12px; font-size: 12px; color: #9aa6b2; z-index: 5; text-align: right; }
+  #gallery { width: 210px; flex: none; background: #1b1f25; border-left: 1px solid #2c333c; overflow-y: auto; padding: 10px; }
+  #gallery h3 { margin: 4px 0 8px; font-size: 13px; color: #cbd5df; font-weight: 600; }
+  .thumb { width: 100%; display: block; border: 1px solid #333b45; border-radius: 6px; margin-bottom: 8px; cursor: zoom-in; background: #22272e; }
+  .thumb-cap { font-size: 11px; color: #93a0ad; margin: -4px 0 10px; }
+  #overlay { position: fixed; inset: 0; background: rgba(5,8,12,.86); display: none; align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; }
+  #overlay img { max-width: 92%; max-height: 92%; box-shadow: 0 0 30px #000; }
+  #err { position: absolute; left: 12px; bottom: 34px; color: #ff8a80; font-size: 12px; white-space: pre-wrap; z-index: 5; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div id="canvas-host"></div>
+    <div id="bar">
+      <button data-view="front">正面</button>
+      <button data-view="back">背面</button>
+      <button data-view="left">左侧</button>
+      <button data-view="right">右侧</button>
+      <button data-view="top">顶部</button>
+      <button data-view="hero">斜视</button>
+      <button id="spin">自动旋转</button>
+      <button id="wire">线框</button>
+    </div>
+    <div id="info"></div>
+    <div id="hint">左键拖动 = 旋转　·　滚轮 = 推拉　·　右键拖动 = 平移</div>
+    <div id="err"></div>
+  </div>
+  <div id="gallery"><h3>渲染图</h3><div id="thumbs"></div></div>
+</div>
+<div id="overlay"><img id="big" alt=""></div>
+
+<script type="importmap">
+{ "imports": { "three": "./libs/three.module.min.js", "three/addons/": "./libs/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/GLTFLoader.js';
+
+const host = document.getElementById('canvas-host');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+host.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1c2026);
+const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 50);
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0x2a3038, 1.3);
+scene.add(hemi);
+const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-0.6, 0.8, 0.9); scene.add(key);
+const fill = new THREE.DirectionalLight(0xcfe0ff, 1.0); fill.position.set(0.9, 0.2, 0.5); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 1.2); rim.position.set(0, -0.4, -1.0); scene.add(rim);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.screenSpacePanning = true;
+controls.minDistance = 0.08; controls.maxDistance = 2.5;
+controls.target.set(0, 0, 0);
+
+let root = null, meshes = [];
+function frame(view) {
+  if (!root) return;
+  const box = new THREE.Box3().setFromObject(root);
+  const c = box.getCenter(new THREE.Vector3());
+  const s = box.getSize(new THREE.Vector3());
+  controls.target.copy(c);
+  const d = Math.max(s.x, s.y, s.z) * 1.55;
+  const dirs = {
+    front: [0, d * 0.02, d], back: [0, d * 0.02, -d], left: [-d, d * 0.02, 0], right: [d, d * 0.02, 0],
+    top: [0, d, 0.001], hero: [d * 0.62, d * 0.32, d * 0.72]
+  };
+  const v = dirs[view] || dirs.hero;
+  camera.position.set(c.x + v[0], c.y + v[1], c.z + v[2]);
+  camera.near = d / 100; camera.far = d * 20; camera.updateProjectionMatrix();
+  controls.update();
+}
+
+new GLTFLoader().load('./P7689.glb', (gltf) => {
+  root = gltf.scene;
+  scene.add(root);
+  let tris = 0;
+  root.traverse(o => { if (o.isMesh) { meshes.push(o); const g = o.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
+  document.getElementById('info').textContent = 'P7689 · ' + Math.round(tris) + ' 三角面';
+  frame('hero');
+  document.body.dataset.ready = '1';
+}, undefined, (e) => { document.getElementById('err').textContent = '模型加载失败: ' + (e && e.message ? e.message : e); });
+
+function resize() {
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host);
+resize();
+
+document.querySelectorAll('#bar button[data-view]').forEach(b => b.addEventListener('click', () => frame(b.dataset.view)));
+let spin = false, wire = false;
+const spinBtn = document.getElementById('spin'), wireBtn = document.getElementById('wire');
+spinBtn.addEventListener('click', () => { spin = !spin; spinBtn.classList.toggle('on', spin); });
+wireBtn.addEventListener('click', () => { wire = !wire; wireBtn.classList.toggle('on', wire); meshes.forEach(m => { if (Array.isArray(m.material)) m.material.forEach(x => x.wireframe = wire); else m.material.wireframe = wire; }); });
+
+(function loop() {
+  requestAnimationFrame(loop);
+  if (spin && root) root.rotation.y += 0.008;
+  controls.update();
+  renderer.render(scene, camera);
+})();
+
+// gallery
+const thumbs = document.getElementById('thumbs');
+const overlay = document.getElementById('overlay');
+const big = document.getElementById('big');
+overlay.addEventListener('click', () => overlay.style.display = 'none');
+fetch('/api/renders').then(r => r.json()).then(list => {
+  if (!list.length) { thumbs.innerHTML = '<div style="color:#8a97a4;font-size:12px">renders 目录里还没有图片</div>'; return; }
+  list.forEach(f => {
+    const img = document.createElement('img');
+    img.className = 'thumb'; img.loading = 'lazy'; img.src = '/renders/' + encodeURIComponent(f);
+    img.addEventListener('click', () => { big.src = img.src; overlay.style.display = 'flex'; });
+    const cap = document.createElement('div'); cap.className = 'thumb-cap'; cap.textContent = f.replace(/.(png|jpg|jpeg)$/i, '');
+    thumbs.appendChild(img); thumbs.appendChild(cap);
+  });
+}).catch(() => {});
+</script>
+</body>
+</html>

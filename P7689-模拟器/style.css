@@ -1,0 +1,157 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #343b44; overflow: hidden; font-family: "Segoe UI", Arial, sans-serif; touch-action: none; }
+.viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+
+.stage {
+  position: relative; width: 350px; height: 1060px; flex: none;
+  transform: scale(var(--s, 1)); transform-origin: center center;
+  perspective: 1500px; cursor: grab; user-select: none;
+}
+.stage:active { cursor: grabbing; }
+
+.phone3d {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  will-change: transform;
+}
+
+/* 厚度层（由脚本生成） */
+.depth { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.dlayer { position: absolute; inset: 0; pointer-events: none; }
+.dlayer svg { position: absolute; inset: 0; width: 350px; height: 1060px; display: block; }
+
+/* 正面（扁平内容整体作为一张前脸） */
+.front { position: absolute; inset: 0; transform: translateZ(0.6px); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* 背面 */
+.back { position: absolute; inset: 0; transform: translateZ(-30px) rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.back svg { position: absolute; inset: 0; width: 350px; height: 1060px; display: block; }
+
+.shine { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; clip-path: path("M 268 121 L 276 121 L 293 126 L 298 296 L 301 301 L 305 317 L 307 342 L 306 363 L 312 372 L 311 396 L 313 407 L 308 416 L 309 671 L 301 892 L 299 914 L 296 926 L 290 939 L 279 955 L 263 970 L 238 983 L 216 987 L 153 988 L 118 985 L 105 981 L 84 968 L 65 947 L 56 929 L 51 908 L 44 746 L 42 560 L 38 557 L 39 531 L 37 522 L 38 516 L 43 513 L 41 509 L 42 481 L 44 478 L 40 476 L 37 464 L 41 407 L 39 374 L 43 358 L 49 352 L 49 325 L 53 305 L 64 281 L 71 271 L 88 254 L 101 245 L 115 238 L 145 229 L 168 226 L 197 227 L 221 232 L 247 241 L 249 212 L 250 128 L 256 124 L 267 122 Z"); }
+
+.body-svg { position: absolute; inset: 0; width: 350px; height: 1060px; display: block; pointer-events: none; }
+.bezel-shape { fill: #dee8e6; stroke: #b6c3c2; stroke-width: 1.5; }
+.earpiece { fill: #7a8588; }
+.silhouette-line { fill: none; stroke: #8f999c; stroke-width: 2; }
+
+.sidekey { position: absolute; border: 0; padding: 0; margin: 0; background: #3f4749; cursor: pointer; }
+.sidekey:active { background: #596265; }
+.vol-up { left: 34px; top: 358px; width: 17px; height: 60px; border-radius: 9px 2px 2px 9px; }
+.vol-dn { left: 33px; top: 418px; width: 17px; height: 60px; border-radius: 9px 2px 2px 9px; }
+.note-key { left: 32px; top: 517px; width: 16px; height: 46px; border-radius: 9px 2px 2px 9px; }
+.side-right { left: 297px; top: 358px; width: 16px; height: 60px; border-radius: 2px 9px 9px 2px; }
+
+.brand { position: absolute; left: 106px; top: 357px; width: 152px; height: 24px; display: flex; align-items: center; justify-content: center; gap: 5px; color: #3e474b; font-style: italic; font-weight: 700; font-size: 15px; letter-spacing: 0.8px; }
+.m-oval { width: 27px; height: 21px; border: 2px solid #3e474b; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; letter-spacing: 0; }
+
+.lcd-frame { position: absolute; left: 84px; top: 384px; width: 185px; height: 144px; background: #0b5a99; border: 2px solid #63757c; border-radius: 3px; overflow: hidden; }
+#lcd { width: 181px; height: 140px; display: block; image-rendering: pixelated; background: #0b5a99; }
+
+.timeport { position: absolute; left: 0; top: 548px; width: 350px; text-align: center; color: #5c7078; font-size: 20px; font-weight: 800; font-style: italic; letter-spacing: 1.2px; }
+
+.key { position: absolute; margin: 0; padding: 0; background: #f2f5f6; border: 2px solid #8a9498; border-radius: 24px; color: #2b3235; font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; user-select: none; line-height: 1; }
+.key:active, .key.down { background: #dfe5e7; }
+.key:focus { outline: none; }
+
+.k-c { left: 59px; top: 592px; width: 62px; height: 40px; font-size: 17px; }
+.k-m { left: 143px; top: 590px; width: 64px; height: 44px; font-size: 18px; }
+.k-ok { left: 224px; top: 592px; width: 62px; height: 40px; font-size: 15px; }
+.k-msg { left: 57px; top: 656px; width: 63px; height: 38px; }
+.k-up { left: 225px; top: 657px; width: 62px; height: 38px; font-size: 20px; }
+
+.rocker { position: absolute; left: 127px; top: 650px; width: 96px; height: 42px; display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
+.rk-btn { width: 19px; height: 32px; border: 0; padding: 0; margin: 0; background: transparent; color: #2b3235; font-size: 11px; line-height: 32px; text-align: center; cursor: pointer; flex: none; }
+.rk-btn:active { color: #6a7579; }
+.rk-btn:focus { outline: none; }
+.rk-barrel {
+  flex: 1; height: 34px; margin: 0 1px; position: relative; overflow: hidden;
+  border-radius: 17px / 17px;
+  border: 2px solid #8a9498;
+  background: linear-gradient(180deg, #fbfdfd 0%, #edf2f3 18%, #d3dbdd 42%, #aab5b8 68%, #8a9599 88%, #758084 100%);
+  cursor: ns-resize; touch-action: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -2px 3px rgba(40,50,54,0.35);
+}
+.rk-barrel:active { background: linear-gradient(180deg, #f0f4f5 0%, #dfe6e8 18%, #c3cccf 42%, #9ba6a9 68%, #7e898d 88%, #6b7579 100%); }
+.rk-grip {
+  position: absolute; inset: 2px 7px; border-radius: 12px; pointer-events: none;
+  background-image: repeating-linear-gradient(180deg, rgba(60,70,74,0.34) 0px, rgba(60,70,74,0.34) 1.5px, rgba(255,255,255,0.30) 1.5px, rgba(255,255,255,0.30) 3px, rgba(0,0,0,0) 3px, rgba(0,0,0,0) 6px);
+  background-size: 100% 6px; background-repeat: repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+}
+
+.digits { position: absolute; inset: 0; pointer-events: none; }
+.dkey { position: absolute; width: 62px; height: 34px; border-radius: 20px; pointer-events: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.dkey .num { font-size: 19px; font-weight: 700; line-height: 19px; }
+.dkey .sub { font-size: 9px; font-weight: 700; letter-spacing: 0.4px; line-height: 10px; margin-top: 1px; }
+.dkey.arrowleft .num::before { content: "◀ "; font-size: 9px; vertical-align: middle; }
+.dkey.arrowright .num::after { content: " ▶"; font-size: 9px; vertical-align: middle; }
+.k-power { left: 79px; top: 908px; width: 62px; height: 34px; border-radius: 20px; }
+
+#toggle3d { position: fixed; top: 14px; right: 16px; z-index: 300; padding: 8px 14px; border-radius: 8px; border: 1px solid #93a0aa; background: #ffffff; color: #24313c; font: 600 13px/1 "Segoe UI", "Microsoft YaHei", sans-serif; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.14); }
+#toggle3d:hover { background: #eef3f6; }
+#view3d { position: fixed; inset: 0; display: none; background: #1c2026; z-index: 100; }
+#view3d canvas { display: block; width: 100%; height: 100%; }
+body.mode-3d .viewport { display: none; }
+body.mode-3d #view3d { display: block; }
+
+#v3d-hint { position: absolute; left: 14px; bottom: 12px; color: #9aa6b2; font-size: 12px; pointer-events: none; }
+
+/* --- 3D 预览工具条 / 透明背景(色键) --- */
+#v3d-bar { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; z-index: 300; }
+#v3d-bar button { background: #262b33; color: #dfe6ec; border: 1px solid #3a424d; border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+#v3d-bar button.on { background: #2d6cb5; border-color: #4a90e2; }
+html.chroma-bg, body.chroma { background: #ff00ff !important; }
+body.chroma #view3d { background: #ff00ff !important; }
+body.chroma #toggle3d, body.chroma #v3d-hint { display: none; }
+
+/* --- iOS-style view lock switch (below the phone) --- */
+#v3d-lock { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; z-index: 300; padding: 6px 12px; border-radius: 999px; background: rgba(28,32,38,.55); }
+#v3d-lock .ios-track { width: 51px; height: 31px; border-radius: 999px; background: #3a3f47; position: relative; transition: background .18s ease; flex: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+#v3d-lock .ios-knob { position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.35); transition: transform .18s ease; }
+#v3d-lock.on .ios-track { background: #34c759; }
+#v3d-lock.on .ios-knob { transform: translateX(20px); }
+#v3d-lock .ios-label { font-size: 13px; color: #dfe6ec; }
+body.chroma #v3d-lock .ios-label { color: #fff; }
+
+/* --- 2D 视图：以 3D 正面渲染截图为外观，原有按钮退化为透明点击热区 --- */
+.front-shot { position: absolute; inset: 0; width: 350px; height: 1060px; display: block; pointer-events: none; user-select: none; }
+body.shot .body-svg, body.shot #depth, body.shot .back, body.shot .brand, body.shot .timeport, body.shot #shine { display: none !important; }
+body.shot .key, body.shot .sidekey, body.shot .rk-btn { background: transparent !important; border-color: transparent !important; color: transparent !important; box-shadow: none !important; }
+body.shot .key .num, body.shot .key .sub { color: transparent !important; }
+body.shot .rk-barrel { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+body.shot .rk-grip { background: transparent !important; }
+body.shot .lcd-frame { background: transparent !important; border-color: transparent !important; }
+
+/* 2D 分件描边（深灰，线宽同数字 1 笔画约 1.5px） */
+body.shot .body-svg { display: block !important; }
+body.shot .body-svg rect, body.shot .body-svg .earpiece { display: none !important; }
+body.shot .silhouette-line { stroke: #4a535a; stroke-width: 1.5; }
+body.shot .bezel-shape { fill: none !important; stroke: #4a535a; stroke-width: 1.5; }
+body.shot .key, body.shot .sidekey, body.shot .rk-btn { border: 1.5px solid #4a535a !important; }
+body.shot .rk-barrel { border: 1.5px solid #4a535a !important; }
+body.shot .lcd-frame { border: 1.5px solid #4a535a !important; }
+
+/* 撤销旧的手绘描边（轮廓已改由渲染图边缘线提供） */
+body.shot .body-svg { display: none !important; }
+body.shot .key, body.shot .sidekey, body.shot .rk-btn, body.shot .rk-barrel, body.shot .lcd-frame { border-color: transparent !important; }
+
+/* 按新渲染图实测对齐蓝屏区域：x 83.5..266, y 385..525.5 (350×1060 画布坐标) */
+body.shot .lcd-frame { left: 83.5px; top: 385px; width: 182.5px; height: 140.5px; }
+body.shot #lcd { width: 182.5px; height: 140.5px; background: transparent; }
+
+/* 多机测试：左上角机号录入 */
+#myNoBox { position: fixed; left: 12px; top: 12px; z-index: 500; display: flex; align-items: center; gap: 6px; background: rgba(20,24,28,.72); border: 1px solid #454d57; border-radius: 8px; padding: 4px 8px; color: #cfd6dd; font-size: 12px; }
+#myNoBox input { width: 46px; background: #1b2026; color: #e8eef4; border: 1px solid #3a424d; border-radius: 5px; padding: 3px 6px; font-size: 13px; text-align: center; outline: none; }
+#myNoBox select { background: #1b2026; color: #e8eef4; border: 1px solid #3a424d; border-radius: 5px; padding: 2px 4px; font-size: 12px; outline: none; }
+
+/* 右下角充电按钮 / 左下角本机初始化 / 充电线 */
+#chargeBox { position: fixed; right: 14px; bottom: 14px; z-index: 500; }
+#initBox { position: fixed; left: 14px; bottom: 14px; z-index: 500; }
+#chargeBtn, #initBtn { background: #232a32; color: #dfe6ec; border: 1px solid #46505c; border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+#chargeBtn:hover, #initBtn:hover { background: #2f3843; }
+#chargeCable { display: none; position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 14px; height: 36px; z-index: 490; }
+body.charging #chargeCable { display: block; }
+#chargeCable::before { content: ""; position: absolute; left: 3px; top: 0; width: 8px; height: 16px; background: #3a4149; border: 1px solid #6a747e; border-radius: 2px 2px 0 0; }
+#chargeCable::after { content: ""; position: absolute; left: 5px; top: 15px; width: 4px; height: 2000px; background: #56606a; }
