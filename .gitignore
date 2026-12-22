@@ -16,3 +16,7 @@ P7689-3D/_*.py
 P7689-3D/refs/
 P7689-3D/*.blend
 P7689-3D/*.blend@
+
+# 跨网配置（每台机器各自配置，不入库）
+P7689-模拟器/peers.json
+P7689-模拟器/phones/

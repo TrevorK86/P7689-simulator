@@ -51,6 +51,16 @@ node serve.cjs 8792
 ```
 浏览器打开 http://127.0.0.1:8792/index.html （或双击 `启动预览.cmd` 开 1 号机，`启动预览-2号机.cmd` 开 2 号机）。
 
+## 跨网域短信 / Cross-network SMS
+同一台电脑多窗口互通开箱即用。跨机器（例如 PC ↔ Mac，经 Tailscale 组网）做法：
+1. 两台机器都装好本仓库并各跑 `node serve.cjs 8792`（服务默认监听 0.0.0.0，Windows 首次会弹防火墙询问请允许）。
+2. 在 `P7689-模拟器/peers.json` 里填对方机器的地址（参照 `peers.example.json`），每台机器填对方的：
+   ```json
+   ["http://<对方IP或主机名>:8792"]
+   ```
+3. 重启本地服务（或等它自动重读）。之后本机发出的短信会自动转发给 peers 里的机器，对面收进收件箱；中继带标记不二次转发，不会打转。
+4. 也可用 `GET/POST /api/peers` 查看或修改 peer 列表。
+
 ## 目录 / Layout
 - `P7689-3D/` — Blender 参数化建模脚本 `build_p7689.py`、导出 `P7689.glb`、预览渲染图
 - `P7689-模拟器/` — 网页模拟器（index.html、lcd.js、app.js、actions.js、menu.js、games.js、view3d.js、serve.cjs …）
