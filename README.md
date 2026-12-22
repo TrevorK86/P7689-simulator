@@ -42,4 +42,4 @@ node serve.cjs 8792
 - `P7689-模拟器/` — 网页模拟器（index.html、lcd.js、app.js、actions.js、menu.js、games.js、view3d.js、serve.cjs …）
 
 ## 声明 / Disclaimer
-个人学习与怀旧用途的非官方爱好者作品，与摩托罗拉/联想集团无关；界面中的标志和名称已作改动（圈 W / WOTOLORA / TIMEPART / 中国联嗵 / 中国移㗢）。仓库不包含任何官方维修手册或参考照片。
+个人学习与怀旧用途的非官方爱好者作品，与摩托罗拉/联想集团无关；界面中的标志和名称已作改动（圈 W / WATALARO / TIMEPART / 中国联嗵 / 中国移㗢）。仓库不包含任何官方维修手册或参考照片。

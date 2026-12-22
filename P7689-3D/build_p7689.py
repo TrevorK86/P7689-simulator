@@ -952,7 +952,7 @@ def add_text(name, text, size, x, z, y, mat, extrude=0.25):
     cu.materials.append(mat)
     return ob
 
-add_text('GEO-text-motorola', 'WOTOLORA', 3.0, 1.0, px(175, 372)[1], front_surface(1.0, px(175, 372)[1]) - BEZEL_OFF - 0.04, M_TEXT, 0.02)
+add_text('GEO-text-motorola', 'WATALARO', 3.0, 1.0, px(175, 372)[1], front_surface(1.0, px(175, 372)[1]) - BEZEL_OFF - 0.04, M_TEXT, 0.02)
 add_text('GEO-text-timeport', 'TIMEPART', 3.3, 0.0, px(175, 560)[1], front_surface(0.0, px(175, 560)[1]) - BEZEL_OFF - 0.04, M_TEXT, 0.02)
 cu = add_text('GEO-text-p7689', 'P7689', 2.2, 0.0, px(175, 283)[1], back_y(0, px(175, 283)[1]) + 0.16, M_KEY, 0.02)
 cu.rotation_euler = (math.radians(90), 0, math.radians(180))
