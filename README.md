@@ -1,22 +1,45 @@
-# P7689 老手机模拟器（非官方爱好者作品）
+# P7689 · 一台开机用了十年的功能机（非官方怀旧模拟器）
 
-MOTOROLA Timeport P7689 风格的老式 GSM 手机网页模拟器：2D 像素界面（96×64 蓝屏、菜单、拼音输入）＋ 用 Blender 参数化建模的 3D 模型，可在同一个页面里切换 2D / 3D 并共享状态。
+这是我用得最久的一台功能机：从初二攥到大二，按键上的字都被拇指磨淡了。它很久没开过机，大概是报废了，也说不定早被我娘当废品卖了。里面那张卡、那几条没回的短信，就那样永久封在了新世纪的第一个十年里。
 
-## 目录结构
-- `P7689-3D/`：Blender 参数化建模脚本 `build_p7689.py`、导出的 `P7689.glb`、预览渲染图。
-- `P7689-模拟器/`：网页模拟器（index.html、lcd.js、app.js、actions.js、menu.js、games.js、view3d.js …）与本地服务 `serve.cjs`。
-- `P7689-测试/`：测试截图等过程文件。
+于是有了这个项目：用网页把它的样子和脾气重新拼出来——一块 96×64 的蓝屏、一套菜单、一枚能打出拼音的九宫格，还有一个用 Blender 参数化建出 3D 模型。现在可以在同一台电脑上开多台模拟器互发短信；下一步打算做跨设备通信和语音通话，方便我媳妇催我下班。
 
-## 运行
+---
+
+This is the feature phone I used the longest — from the second year of middle school to my sophomore year of college. Its keypad legends were worn smooth by my thumb. It hasn't been switched on for years; probably dead, or maybe sold as scrap by my mom. The SIM card inside and the unanswered messages are sealed forever in the first decade of the new century.
+
+So here is this project: rebuilding its look and temper in a web page — a 96×64 blue LCD, the whole menu tree, a T9 keypad that speaks Pinyin, and a parametric 3D model built in Blender. Today multiple simulators on one PC can text each other; next up, cross-device messaging and voice calls — so my wife can tell me to leave work.
+
+---
+
+## 项目策划 / Project Lead
+- **钳工牛师傅**（Master Niu, the Fitter）
+
+## 产品开发 / Product Development
+- **大肥鱼**（Big Fat Fish）· v1.0
+
+## 技术特点 / Highlights
+- **真·像素屏**：96×64 蓝底黑字，逐点绘制；中/英文混排字库、图标、菜单标题栏、软键提示，全按真机卡位。
+- **能打汉字的九宫格**：T9 多击 + 汉语拼音候选，支持电脑键盘/小键盘直接敲字母自动转多击（h→4×2、i→4×3），C 红字 / OK 绿字。
+- **一份模型两种看法**：Blender 参数化脚本（1 BU = 1 mm）从参考照片的轮廓表生成机身、按键、透镜、天线；网页里 2D 平面与 3D 实时视图一键切换且状态互通。
+- **3D 也能按**：3D 视图里直接点击按键、拨杆上下拖动（±30° 翻转），按键下沉 1 mm 回弹；视角锁开关（苹果风格滑块）在手机下方。
+- **多机联调**：同一台电脑可开多台不同机号的模拟器（URL 带 ?no=N 即指定机号），本地 Node 服务做短信中转（/api/sms）与每机号档案（/api/phone），支持发信、收信、回复、删除、未读提示。
+- **模拟真实脾气**：电量 12 小时自然耗尽，没电开不了机并闪「电量不足」；插电 2 小时充满；插上充电线会在机底画一根扁口线；本机初始化需输入 000 二次确认。
+- **声音也是仿的**：Web Audio 合成双音按键音（DTMF 正弦波）、回铃音、忙音、接通/挂断音、新短信提示音。
+- **电话簿与设置**：添加联系人（牛1、牛2…）、网络选择（中国联嗵 / 中国移㗢）、铃声、时间随系统走。
+- **可调配色**：标准深灰 / 银灰沙滩金两套外壳，3D 与 2D 同步换色，界面左上角下拉框即选。
+- **键盘映射**：方向键 = 拨杆上下左右，回车 = OK，Esc/Backspace/Delete = 返回或删除，↑ 键 = 返回上一级，小键盘数字区整行上下对位（789→123）。
+
+## 运行 / Run
 在 `P7689-模拟器` 目录下：
 ```
 node serve.cjs 8792
 ```
-浏览器打开 http://127.0.0.1:8792/index.html （双击 `启动预览.cmd` 亦可）。多机测试用 `启动预览-2号机.cmd`（地址带 ?no=2）。
+浏览器打开 http://127.0.0.1:8792/index.html （或双击 `启动预览.cmd` 开 1 号机，`启动预览-2号机.cmd` 开 2 号机）。
 
-## 多机短信测试
-- 本地服务提供 /api/sms 内存中转 + /api/phone 每机号档案（phones/<机号>.json）。
-- 机号在左上角输入框设置，也可用 URL ?no=N 指定。
+## 目录 / Layout
+- `P7689-3D/` — Blender 参数化建模脚本 `build_p7689.py`、导出 `P7689.glb`、预览渲染图
+- `P7689-模拟器/` — 网页模拟器（index.html、lcd.js、app.js、actions.js、menu.js、games.js、view3d.js、serve.cjs …）
 
-## 免责声明
-本项目为个人学习/怀旧用途的非官方爱好者作品，与摩托罗拉/联想集团无任何关联；界面中的标志与名称已做改动（圈 W / WOTOLORA / TIMEPART / 中国联嗵等）。不包含任何官方维修手册或参考照片。
+## 声明 / Disclaimer
+个人学习与怀旧用途的非官方爱好者作品，与摩托罗拉/联想集团无关；界面中的标志和名称已作改动（圈 W / WOTOLORA / TIMEPART / 中国联嗵 / 中国移㗢）。仓库不包含任何官方维修手册或参考照片。
