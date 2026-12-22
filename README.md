@@ -30,6 +30,10 @@ So here is this project: rebuilding its look and temper in a web page — a 96×
 - **可调配色**：标准深灰 / 银灰沙滩金两套外壳，3D 与 2D 同步换色，界面左上角下拉框即选。
 - **键盘映射**：方向键 = 拨杆上下左右，回车 = OK，Esc/Backspace/Delete = 返回或删除，↑ 键 = 返回上一级，小键盘数字区整行上下对位（789→123）。
 
+## 在线玩 / Play online
+- GitHub Pages：https://trevork86.github.io/P7689-simulator/ （纯静态：单机可玩 2D/3D；短信互通只支持同一浏览器开多个窗口）
+- 下载到自己电脑：Code → Download ZIP，解压后进 `P7689-模拟器` 双击 `启动预览.cmd`（需要装 Node.js）；或多机测试用 `启动预览-2号机.cmd`。
+
 ## 运行 / Run
 在 `P7689-模拟器` 目录下：
 ```
