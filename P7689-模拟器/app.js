@@ -351,6 +351,8 @@
   };
   var LETTER_KEY = { a: ["2", 0], b: ["2", 1], c: ["2", 2], d: ["3", 0], e: ["3", 1], f: ["3", 2], g: ["4", 0], h: ["4", 1], i: ["4", 2], j: ["5", 0], k: ["5", 1], l: ["5", 2], m: ["6", 0], n: ["6", 1], o: ["6", 2], p: ["7", 0], q: ["7", 1], r: ["7", 2], s: ["7", 3], t: ["8", 0], u: ["8", 1], v: ["8", 2], w: ["9", 0], x: ["9", 1], y: ["9", 2], z: ["9", 3] };
   window.addEventListener("keydown", function (ev) {
+    var t = ev.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
     var k = ev.key;
     if (k === "F9") { st.incomingNum = "13800138000"; st.mode = "incoming"; render(); return; }
     // 小键盘区：Numpad 0-9 / * 等同手机数字键
@@ -479,6 +481,11 @@
     }
     if (box) {
       box.value = n;
+      box.addEventListener("input", function () {
+        var v = box.value.replace(/[^0-9]/g, "").slice(0, 8);
+        if (box.value !== v) box.value = v;
+      });
+      box.addEventListener("keydown", function (ev) { if (ev.key === "Enter") box.blur(); });
       box.addEventListener("change", function () {
         var v = box.value.replace(/[^0-9]/g, "").slice(0, 8) || n;
         box.value = v; st.myNo = v; sessionStorage.setItem("p7689_my_no", v);

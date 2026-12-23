@@ -271,6 +271,8 @@
     });
     window.addEventListener('keydown', function (ev) {
       if (!visible) return;
+      var t = ev.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
       var k = ev.key, key = null;
       if (/^[a-zA-Z]$/.test(k) && window.P7689 && window.P7689.state && window.P7689.state.mode === "input") return;
       if (/^[0-9*#]$/.test(k)) key = k;
