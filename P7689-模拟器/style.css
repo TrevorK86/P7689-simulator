@@ -152,10 +152,10 @@ body.shot #lcd { width: 182.5px; height: 140.5px; background: transparent; }
 #chargeBtn, #initBtn { background: #232a32; color: #dfe6ec; border: 1px solid #46505c; border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
 #chargeBtn:hover, #initBtn:hover { background: #2f3843; }
 
-/* 充电线（2D：扁片充电头 + 弯尾巴，插上/拔下动画） */
-#chargeCable { display: none; position: absolute; left: 175px; top: 978px; width: 80px; height: 300px; transform: translateX(-50%); z-index: 6; pointer-events: none; }
-#chargeCable svg { display: block; overflow: visible; }
+/* 充电线（2D：抽帧自 3D 正面模型，插头/线径/弯曲线形与 3D 一致；插上/拔下动画） */
+#chargeCable { display: none; position: absolute; left: 125.45px; top: 972.97px; width: 486px; height: 721.5px; z-index: 6; pointer-events: none; }
+#chargeCable img { display: block; width: 100%; height: 100%; user-select: none; pointer-events: none; }
 body.charging #chargeCable { display: block; animation: plugIn .38s cubic-bezier(.2,.7,.3,1) both; }
-@keyframes plugIn { from { transform: translateX(-50%) translateY(70px); opacity: .3 } to { transform: translateX(-50%) translateY(0); opacity: 1 } }
-body.charging #chargeCable svg { transform-origin: 40px 20px; animation: cableSway 2.6s ease-in-out infinite alternate; }
+@keyframes plugIn { from { transform: translateY(70px); opacity: .3 } to { transform: translateY(0); opacity: 1 } }
+body.charging #chargeCable img { transform-origin: 50.55px 16px; animation: cableSway 2.6s ease-in-out infinite alternate; }
 @keyframes cableSway { from { transform: skewX(0deg) } to { transform: skewX(2.2deg) } }

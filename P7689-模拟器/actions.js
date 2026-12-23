@@ -48,6 +48,9 @@
     if (kind === "ringback") {
       var rb = function () { sineTone(450, 1.0, 0, 0.05); };
       rb(); callToneTimer = setInterval(rb, 5000);
+    } else if (kind === "ring") {
+      var rg = function () { sineTone(880, .32, 0, .055); sineTone(1040, .32, .42, .055); sineTone(880, .32, .84, .055); };
+      rg(); callToneTimer = setInterval(rg, 3800);
     } else if (kind === "busy") {
       var bs = function () { for (var i = 0; i < 3; i++) sineTone(450, 0.35, i * 0.7, 0.05); };
       bs(); callToneTimer = setInterval(bs, 2100);

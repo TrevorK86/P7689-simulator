@@ -133,14 +133,16 @@
     if (k === "OK" || k === "M" || k === "ROCK_C") { if (st.dial) startCall(st.dial); return; }
   }
   function startCall(num) {
-    st.callNum = num; st.mode = "calling"; st.callStart = Date.now();
-    if (window.Actions && window.Actions.callTone) window.Actions.callTone(/4$/.test(num) ? "busy" : "ringback");
+    if (window.Voice && window.Voice.isBusy && window.Voice.isBusy()) { showToast("正在通话", 900); return; }
+    st.callNum = num; st.mode = "calling"; st.callStart = Date.now(); st.callAnswered = false;
     if (store.dialed[store.dialed.length - 1] !== num) store.dialed.push(num);
     if (store.dialed.length > 10) store.dialed.shift();
     saveStore();
+    if (window.Voice && window.Voice.start) { window.Voice.start(num); return; }
+    if (window.Actions && window.Actions.callTone) window.Actions.callTone("ringback");
   }
   function renderCalling() {
-    sc.center("正在呼叫", 14);
+    sc.center(st.callAnswered ? "正在接通" : "正在呼叫", 14);
     sc.center(clipPx(st.callNum, 92), 30);
     drawHints("挂断", "");
   }
@@ -160,6 +162,7 @@
     v = Math.max(1, Math.min(5, v + delta));
     store.settings["Phone Setup/Ring volume"] = String(v);
     saveStore();
+    if (window.Voice && window.Voice.setVolume) window.Voice.setVolume(v);
     showToast("音量 " + v, 700);
   }
 
@@ -182,14 +185,12 @@
       }
     },
     dial: { render: renderDial, key: dialKey },
-    calling: { render: renderCalling, key: function (k) { if (k === "C") { st.mode = "idle"; if (window.Actions) { window.Actions.stopCallTone(); window.Actions.callTone("hangup"); } } } },
+    calling: { render: renderCalling, key: function (k) { if (k === "C" && window.Voice && window.Voice.hangup) window.Voice.hangup(); } },
     incall: {
       render: renderInCall,
       key: function (k) {
         if (k === "C" || k === "OK") {
-          var el = Math.floor((Date.now() - st.callStart) / 1000);
-          store.lastCallSec = el; store.totalCallSec = (store.totalCallSec || 0) + el;
-          saveStore(); st.mode = "idle"; showToast("通话结束", 900); if (window.Actions && window.Actions.callTone) window.Actions.callTone("hangup");
+          if (window.Voice && window.Voice.hangup) window.Voice.hangup();
         } else if (k === "VOL_UP" || k === "ROCK_R") { volume(1); }
         else if (k === "VOL_DN" || k === "ROCK_L") { volume(-1); }
       }
@@ -205,8 +206,8 @@
         drawHints("接听", "挂断");
       },
       key: function (k) {
-        if (k === "OK" || k === "M" || k === "ROCK_C" || k === "UP") { var n = st.incomingNum || ""; st.mode = "calling"; st.callNum = n; st.callStart = Date.now(); if (window.Actions && window.Actions.callTone) window.Actions.callTone("ringback"); return; }
-        if (k === "C") { st.mode = "idle"; return; }
+        if (k === "OK" || k === "M" || k === "ROCK_C" || k === "UP") { if (window.Voice && window.Voice.accept) window.Voice.accept(); return; }
+        if (k === "C") { if (window.Voice && window.Voice.hangup) window.Voice.hangup(); return; }
       }
     }
   };
@@ -266,6 +267,7 @@
     }
     st.power = !st.power;
     if (st.power) { st.bootUntil = Date.now() + 700; st.mode = "idle"; }
+    else if (window.Voice && window.Voice.hangup) window.Voice.hangup();
     render();
   }
 
@@ -354,7 +356,6 @@
     var t = ev.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
     var k = ev.key;
-    if (k === "F9") { st.incomingNum = "13800138000"; st.mode = "incoming"; render(); return; }
     // 小键盘区：Numpad 0-9 / * 等同手机数字键
     var _np = /^Numpad([0-9])$/.exec(ev.code || "");
     if (_np) {  // 小键盘只换行不换列：789→123，456→456，123→789
@@ -398,7 +399,6 @@
       return;
     }
     if (st.bootUntil && Date.now() < st.bootUntil) return;
-    if (st.mode === "calling" && Date.now() - st.callStart > 2500) { st.mode = "incall"; st.callStart = Date.now(); if (window.Actions && window.Actions.callTone) window.Actions.callTone("connect"); }
     render();
   }, 500);
 
