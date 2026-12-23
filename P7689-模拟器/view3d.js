@@ -41,6 +41,7 @@
       document.body.dataset.model3d = '1';
       buildUi();
       setupKeys(g.scene);
+      setupChargeCable(g.scene);
       frontMats = [];
       g.scene.traverse(function (o) {
         if (o.isMesh && o.material && o.material.name === "MAT-front-dark") frontMats.push(o.material);
@@ -63,11 +64,57 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
   }
+  // ---------- 3D 充电线：插头 + 垂坠弯曲的软线（充电时插上，取消后拔下） ----------
+  var chargeGroup = null, chargePlug = null, chargeBaseY = 0, chargeK = 0, chargePrevY = null;
+  function setupChargeCable(rootObj) {
+    var box = new THREE.Box3().setFromObject(rootObj);
+    var c = box.getCenter(new THREE.Vector3());
+    var yb = box.min.y;
+    chargeBaseY = yb;
+    var g2 = new THREE.Group();
+    var plugMat = new THREE.MeshStandardMaterial({ color: 0x23272d, roughness: 0.6, metalness: 0.1 });
+    var cableMat = new THREE.MeshStandardMaterial({ color: 0x1a1d21, roughness: 0.75, metalness: 0.05 });
+    // 插头：扁平小方块，贴在机身底部的充电口上
+    var plug = new THREE.Mesh(new THREE.BoxGeometry(0.013, 0.010, 0.0065), plugMat);
+    plug.position.set(c.x, yb - 0.0035, c.z);
+    g2.add(plug);
+    var plugLip = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.0025, 0.005), new THREE.MeshStandardMaterial({ color: 0x9aa2ab, roughness: 0.4, metalness: 0.4 }));
+    plugLip.position.set(c.x, yb - 0.0078, c.z);
+    g2.add(plugLip);
+    // 软线：从插头往下垂、带弯曲
+    var pts = [
+      new THREE.Vector3(c.x, yb - 0.0085, c.z),
+      new THREE.Vector3(c.x + 0.0015, yb - 0.026, c.z + 0.004),
+      new THREE.Vector3(c.x + 0.008, yb - 0.052, c.z + 0.010),
+      new THREE.Vector3(c.x + 0.022, yb - 0.078, c.z + 0.015),
+      new THREE.Vector3(c.x + 0.043, yb - 0.094, c.z + 0.018),
+      new THREE.Vector3(c.x + 0.062, yb - 0.098, c.z + 0.019)
+    ];
+    var curve = new THREE.CatmullRomCurve3(pts);
+    var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.0017, 8, false), cableMat);
+    g2.add(tube);
+    g2.visible = false;
+    chargeGroup = g2;
+    scene.add(g2);
+  }
+  function updateChargeCable() {
+    if (!chargeGroup) return;
+    var charging = !!(window.P7689 && window.P7689.store && window.P7689.store.charging);
+    var tgt = charging ? 1 : 0;
+    chargeK += (tgt - chargeK) * 0.18;
+    if (chargeK < 0.01) chargeK = 0;
+    if (chargeK > 0.99) chargeK = 1;
+    chargeGroup.visible = chargeK > 0.005;
+    // 插上动画：从下方 2.5cm 处滑上来；拔下反向
+    chargeGroup.position.y = (1 - chargeK) * -0.028;
+  }
+
   function loop() {
     raf = requestAnimationFrame(loop);
     if (!visible) return;
     if (lcdTex) lcdTex.needsUpdate = true;
     updateAnims(performance.now());
+    updateChargeCable();
     controls.update();
     renderer.render(scene, camera);
   }

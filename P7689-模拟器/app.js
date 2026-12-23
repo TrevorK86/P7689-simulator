@@ -255,7 +255,7 @@
     saveStore();
     document.body.classList.toggle("charging", !!on);
     var cb = document.getElementById("chargeBtn");
-    if (cb) cb.textContent = on ? "拔掉充电线" : "充电";
+    if (cb) cb.textContent = on ? "取消充电" : "充电";
     if (on && !st.power && batteryNow() <= 0.5) { /* 插着电可以开机 */ }
     render();
   }
@@ -390,7 +390,7 @@
 
   // ---------- timer loop ----------
   setInterval(function () {
-    if (st.power && batteryNow() <= 0) { st.power = false; render(); }
+    if (st.power && batteryNow() <= 0 && !store.charging) { st.power = false; render(); }
     if (!st.power) {
       if ((st.lowbatUntil && Date.now() < st.lowbatUntil) || (batteryNow() <= 0.5 && !store.charging)) render();
       return;
@@ -446,6 +446,7 @@
     }
     loadPhoneDoc();
     try {
+      if ((new URLSearchParams(location.search)).get("charge") === "1") setTimeout(function () { if (window.App && window.App.setCharging) window.App.setCharging(true); }, 500);
       var _shot = (new URLSearchParams(location.search)).get("shot");
       if (_shot === "inbox") {
         setTimeout(function () { if (window.Actions && window.Actions.openMsgList) { window.Actions.openMsgList("inbox"); render(); } }, 1800);
@@ -531,7 +532,7 @@
     var cb = document.getElementById("chargeBtn");
     if (cb) {
       cb.addEventListener("click", function () { if (window.App && window.App.setCharging) window.App.setCharging(!store.charging); });
-      if (store.charging) cb.textContent = "拔掉充电线";
+      if (store.charging) cb.textContent = "取消充电";
       document.body.classList.toggle("charging", !!store.charging);
     }
     var ib = document.getElementById("initBtn");
