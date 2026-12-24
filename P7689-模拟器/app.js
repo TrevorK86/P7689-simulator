@@ -203,7 +203,7 @@
       render: function () {
         if (Math.floor(Date.now() / 400) % 2 === 0) sc.center("来电", 6);
         sc.center(st.incomingNum || "未知号码", 22);
-        drawHints("接听", "挂断");
+        drawHints("挂断", "接听");
       },
       key: function (k) {
         if (k === "OK" || k === "M" || k === "ROCK_C" || k === "UP") { if (window.Voice && window.Voice.accept) window.Voice.accept(); return; }

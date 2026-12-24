@@ -597,7 +597,7 @@
     if (l === "lock now") { st.locked = true; st.mode = "lock"; return "stay"; }
     if (l === "activate ir port") { openDetail({ title: "红外端口", lines: ["已开启", "等待数据..."] }); return "stay"; }
     if (l === "status review") {
-      openDetail({ title: "手机状态", lines: ["型号 P7689", "软件版本 1.0", "SIM卡 就绪", "电量 85%", "网络 " + (st.network || "中国联嗵")] });
+      openDetail({ title: "手机状态", lines: ["型号 P7689", "软件版本 1.0.1", "SIM卡 就绪", "电量 85%", "网络 " + (st.network || "中国联嗵")] });
       return "stay";
     }
     if (l === "master reset") {

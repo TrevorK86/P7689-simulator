@@ -1,6 +1,8 @@
 # 只纳入 P7689 项目相关文件（工作区其他内容一律忽略）
 /*
 !/README.md
+!/VERSION
+!/CHANGELOG.md
 !/index.html
 !/.nojekyll
 !/.gitignore
