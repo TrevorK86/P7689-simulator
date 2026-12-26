@@ -14,6 +14,14 @@ So here is this project: rebuilding its look and temper in a web page — a 96×
 
 ---
 
+## 视频 / Video
+
+[![屏幕点亮，但旧短信找不回来](screenshots/bilibili-cover.png)](https://www.bilibili.com/video/BV14kSLzYEqX/)
+
+「屏幕点亮，但旧短信找不回来」——P7689 复刻模拟器的介绍短片：从一台开不了机的旧手机讲起，记录照着参考照片重画外观、复刻 96×64 蓝屏与 241 条菜单、写脚本建 3D 模型，以及把两台模拟器联调起来收发短信和语音通话的过程。
+
+B 站观看：https://www.bilibili.com/video/BV14kSLzYEqX/?share_source=copy_web&vd_source=a3769417c76e1d18b998d5e0732479f7
+
 ## 项目策划 / Project Lead
 - **钳工牛师傅**（Master Niu, the Fitter）
 

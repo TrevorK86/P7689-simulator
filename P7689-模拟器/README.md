@@ -6,7 +6,7 @@
 
 ## 视频
 
-[![屏幕点亮，但旧短信找不回来](docs/bilibili-cover.png)](https://www.bilibili.com/video/BV14kSLzYEqX/)
+[![屏幕点亮，但旧短信找不回来](../screenshots/bilibili-cover.png)](https://www.bilibili.com/video/BV14kSLzYEqX/)
 
 「屏幕点亮，但旧短信找不回来」是一支关于这台 P7689 模拟器的介绍短片：从一台开不了机的旧手机讲起，记录照着参考照片重画外观、复刻 96×64 蓝屏与 241 条菜单、写脚本建 3D 模型，以及把两台模拟器联调起来收发短信和语音通话的过程。
 
