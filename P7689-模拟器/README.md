@@ -4,6 +4,14 @@
 
 扁平化 P7689 外观（轮廓取自参考照片逐像素描边）+ 96×64 幽蓝点阵屏 + 简体中文界面 + 手册全部功能菜单。
 
+## 视频
+
+[![屏幕点亮，但旧短信找不回来](docs/bilibili-cover.png)](https://www.bilibili.com/video/BV14kSLzYEqX/)
+
+「屏幕点亮，但旧短信找不回来」是一支关于这台 P7689 模拟器的介绍短片：从一台开不了机的旧手机讲起，记录照着参考照片重画外观、复刻 96×64 蓝屏与 241 条菜单、写脚本建 3D 模型，以及把两台模拟器联调起来收发短信和语音通话的过程。
+
+B 站观看：https://www.bilibili.com/video/BV14kSLzYEqX/?share_source=copy_web&vd_source=a3769417c76e1d18b998d5e0732479f7
+
 ## 打开
 - 只看外观和单机功能：可直接双击 `index.html`（Edge / Chrome）。
 - 要用短信互通或语音通话：在本目录运行 `node serve.cjs 8792`（或双击 `启动预览.cmd`），浏览器打开 http://127.0.0.1:8792/index.html。
